@@ -1,4 +1,4 @@
--- Step 3: joins. Portfolio by business unit, and weight of the tracked  in the group
+-- Step 3: joins. Portfolio by business unit, and weight of the tracked products in the group
 
 -- 1. Sales by business unit in 2025
 -- Kevzara is not in the products table: LEFT JOIN keeps it, COALESCE labels it

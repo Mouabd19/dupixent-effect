@@ -37,7 +37,7 @@ CREATE TABLE product_sales (
 \copy products        FROM 'data/sanofi_produits.csv'        WITH (FORMAT csv, HEADER true)
 \copy product_sales   FROM 'data/sanofi_ventes_produits.csv' WITH (FORMAT csv, HEADER true)
 
--- a Check: number of rows per table --
+-- Check: number of rows per table
 
 SELECT 'annual_results' AS table_name, COUNT(*) AS n_rows FROM annual_results
 UNION ALL SELECT 'regional_sales',     COUNT(*) FROM regional_sales
