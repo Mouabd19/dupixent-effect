@@ -7,8 +7,8 @@ CREATE TABLE annual_results (
     net_sales_meur           NUMERIC NOT NULL,
     consumer_health_meur     NUMERIC,   -- empty from 2024 (Opella carved out)
     rd_expenses_meur         NUMERIC,
-    buisness_net_income_meur NUMERIC,
-    buisness_eps_eur         NUMERIC,
+    business_net_income_meur NUMERIC,
+    business_eps_eur         NUMERIC,
     scope                    TEXT    
 );
 
@@ -22,7 +22,7 @@ CREATE TABLE regional_sales (
 CREATE TABLE products (
     product          TEXT PRIMARY KEY,
     therapeutic_area TEXT,
-    buisness_unit    TEXT
+    business_unit    TEXT
 );
 
 CREATE TABLE product_sales (
@@ -35,11 +35,11 @@ CREATE TABLE product_sales (
 \copy annual_results  FROM 'data/sanofi_annuel.csv'          WITH (FORMAT csv, HEADER true)
 \copy regional_sales  FROM 'data/sanofi_regions.csv'         WITH (FORMAT csv, HEADER true)
 \copy products        FROM 'data/sanofi_produits.csv'        WITH (FORMAT csv, HEADER true)
-\copy poducts_sales   FROM 'data/sanofi_ventes_produits.csv' WITH (FORMAT csv, HEADER true)
+\copy product_sales   FROM 'data/sanofi_ventes_produits.csv' WITH (FORMAT csv, HEADER true)
 
 -- a Check: number of rows per table --
 
 SELECT 'annual_results' AS table_name, COUNT(*) AS n_rows FROM annual_results
 UNION ALL SELECT 'regional_sales',     COUNT(*) FROM regional_sales
 UNION ALL SELECT 'products',           COUNT(*) FROM products
-UNION ALL SELECT 'product_sales',      COUNT(*) FROM 
+UNION ALL SELECT 'product_sales',      COUNT(*) FROM product_sales;

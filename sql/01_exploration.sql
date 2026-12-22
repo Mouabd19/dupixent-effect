@@ -20,10 +20,10 @@ GROUP BY year
 ORDER BY year;
 
 -- 4. Products that sold more than 2 billion euros at least one year
-SELECT product, MAX(sales_meur) AS best_year_meur
+SELECT product, MAX(sales_meur) AS best_year_sales_meur
 FROM product_sales
 GROUP BY product
-HAVING MAX(sales_meur) > 2000 
+HAVING MAX(sales_meur) > 2000
 ORDER BY best_year_sales_meur DESC;
 
 -- 5. Number of years of data per product (fewer than 6 = launched after 2020)
