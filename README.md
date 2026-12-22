@@ -60,7 +60,7 @@ Source: [Sanofi Q3 2026 press release](https://www.sanofi.com/en/media-room/pres
 
 ```
 data/        source CSV files
-sql/         00 to 07, one file per step, from loading to backtest
+sql/         00 to 08, one file per step, from loading to product shares
 notebooks/   runs the SQL files and draws the figures
 figures/     exported charts
 ```
